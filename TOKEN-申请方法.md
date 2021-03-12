@@ -1,11 +1,11 @@
 ## 0x0 为什么需要 Token ？
-作为 WeChaty 社区一员，Token 机制和 WeChaty 保持一致，详细情况参见：[Wechaty Token 申请及使用文档和常见问题](https://github.com/juzibot/Welcome/wiki/Everything-about-Wechaty#1Token-%E7%9A%84%E5%8A%9F%E8%83%BD%E5%92%8C%E7%94%B3%E8%AF%B7) 。
+作为 Wechaty 社区一员，Token 机制和 Wechaty 保持一致，详细情况参见：[Wechaty Token 申请及使用文档和常见问题](https://github.com/juzibot/Welcome/wiki/Everything-about-Wechaty#1Token-%E7%9A%84%E5%8A%9F%E8%83%BD%E5%92%8C%E7%94%B3%E8%AF%B7) 。
 
 ## 0x1 试用 Token
 如果你想尝试一下 PadLocal，可以 [联系管理员](mailto:oxddoxdd@gmail.com)，你将获得一个 3 天免费 token。
 
 ## 0x2 免费 Token
-和 WeChaty 保持相同政策，目的是为了激励开源计划，鼓励开发者们积极为 WeChaty 社区贡献自己的力量。分为 “15 天免费 Token” 和 “1 年免费 Token”：
+和 Wechaty 保持相同政策，目的是为了激励开源计划，鼓励开发者们积极为 Wechaty 社区贡献自己的力量。分为 “15 天免费 Token” 和 “1 年免费 Token”：
 
 ### 15 天免费 Token
 <table>
