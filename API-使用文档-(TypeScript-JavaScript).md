@@ -331,7 +331,7 @@ const contact = (await bot.Contact.find({ id: "wxid_xxx" }))!;
 const oldAlias = await contact.alias();
 
 // 设置
-await contact.alias(toAlias);
+await contact.alias("新的备注");
 ```
 ### 获取自己/其他人的头像
 ```ts
