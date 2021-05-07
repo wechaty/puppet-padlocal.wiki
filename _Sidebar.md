@@ -1,6 +1,6 @@
 GET STARTED
   * [How to Apply Token](https://github.com/padlocal/wechaty-puppet-padlocal/wiki/How-to-Apply-Token)
-  * [Get Started with PadLocal (TypeScript/Javascript)](https://github.com/padlocal/wechaty-puppet-padlocal/wiki/Get-Started-with-TypeScript-Javascript)
+  * [Get Started with PadLocal (TypeScript/JavaScript)](https://github.com/padlocal/wechaty-puppet-padlocal/wiki/Get-Started-with-TypeScript-Javascript)
   * [Get Started with PadLocal (Python/Java/Go)](https://github.com/padlocal/wechaty-puppet-padlocal/wiki/Get-Started-Python-Java-Go)
 
 REFERENCE
