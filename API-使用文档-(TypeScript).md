@@ -298,17 +298,89 @@ bot.on("message", async (message: Message) => {
 ```
 
 ## Contact
-### 设置 Bot 自己的昵称
+### 获取/设置 Bot 自己的昵称
+```ts
+const self = bot.userSelf();
+
+// 获取
+const oldName = self.name();
+
+// 设置
+const toName: string = "NEW NICK NAME"
+await self.name(toName);
+```
 ### 获取 Bot 自己的二维码
+```ts
+const self = bot.userSelf();
+const qrStr = await self.qrcode();
+// 再用二维码生成工具将 qrStr 生成为二维码即可
+```
 ### 设置 Bot 自己的签名
-### 为其他人设置昵称
+```ts
+const self = bot.userSelf();
+await self.signature("NEW SIGNATURE");
+```
+### 获取/设置他人昵称
+```ts
+const contact = (await bot.Contact.find({ id: "wxid_xxx" }))!;
+
+// 获取
+const oldAlias = await contact.alias();
+
+// 设置
+await contact.alias(toAlias);
+```
 ### 获取自己/其他人的头像
+```ts
+// 自己
+const selfContact = bot.userSelf();
+const selfAvatarFileBox: FileBox = await selfContact.avatar();
+
+// 他人
+const contact = (await bot.Contact.find({ id:"wxid_xxx" }))!;
+const otherAvatarFileBox: FileBox = await contact.avatar();
+```
 ### 获取所有联系人列表
+```ts
+// 所有联系人列表中，包含了聊天室中哪些不认识联系人
+const allContactList = await bot.Contact.findAll();
+
+// 获取你添加过的好友。和微信一样，不知道对方是否删除了你
+const friendList = allContactList.filter(contact => contact.friend());
+```
 ### 删除联系人
+```ts
+const puppet: PuppetPadlocal = bot.puppet as PuppetPadlocal;
+await puppet.contactDelete(deleteUserName);
+
+// contact 对象仍然可以得到，但是 friend 变为了 false
+const contact = await bot.Contact.find({ id: deleteUserName });
+expect(contact!.friend()).toBeFalsy();
+```
 ### 通过好友申请
+```ts
+bot.on("friendship", async (friendship: Friendship) => {
+  if (friendship.type() === FriendshipType.Receive) {
+    await friendship.accept();
+  }
+});
+```
 ### 添加联系人
-### 通过手机号搜索联系人
-### 通过微信号搜索联系人
+```ts
+// 这种方式的前提是：必须已经知道了对方的 id
+const contact = await bot.Contact.find({ id: "wxid_" });
+await bot.Friendship.add(contact!, hello);
+```
+### 通过手机号搜索联系人，并添加好友
+```ts
+const contact = await bot.Friendship.search({ phone: "135xxx" });
+await bot.Friendship.add(contact!, "朋友，你好");
+```
+### 通过微信号搜索联系人，并添加好友
+```ts
+const contact = await bot.Friendship.search({ weixin: "PadLocal" });
+await bot.Friendship.add(contact!, "朋友，你好");
+```
 
 ## Room
 ### 获取群聊列表
