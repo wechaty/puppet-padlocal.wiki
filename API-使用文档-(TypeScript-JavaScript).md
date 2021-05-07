@@ -88,7 +88,8 @@ const message = (await toRoom.say(payload, ...atUserList)) as Message;
 ```
 ### 发送联系人卡片
 ```ts
-await await sendMessage("TO", "Hello World");
+const contactCard = (await bot.Contact.find({ id: "wxid_" }))!;
+await await sendMessage("TO", contactCard);
 ```
 ### 发送图片
 ```ts
