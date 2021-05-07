@@ -17,7 +17,7 @@
   * [接收消息](#接收消息)
 - [Contact](#contact)
   * [获取/设置BOT自己的昵称](#获取设置BOT自己的昵称)
-  * [获取BOT自己的二维码](#获取-bot-自己的二维码)
+  * [获取BOT自己的二维码](#获取BOT自己的二维码)
   * [设置BOT自己的签名](#设置BOT自己的签名)
   * [获取/设置他人昵称](#获取设置他人昵称)
   * [获取自己/其他人的头像](#获取自己其他人的头像)
@@ -572,4 +572,3 @@ await bot.Tag.delete(tag);
 const contact = await bot.Contact.find({ id: "wxid_xxx" });
 const tags = await contact!.tags();
 ```
-
