@@ -481,7 +481,8 @@ bot.on("room-join", async (room: Room, inviteeList: Contact[], inviter: Contact,
   );
 });
 ```
-### 有人退出群聊通知（只有自己是群主或管理员的群才能收到）
+### 有人退出群聊通知
+只有自己是群主或管理员的群才能收到退出群聊通知。
 ```ts
 bot.on("room-leave", async (room: Room, leaverList: Contact[], remover?: Contact, date?: Date) => {
   log.info(
