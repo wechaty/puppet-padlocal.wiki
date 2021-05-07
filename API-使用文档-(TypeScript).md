@@ -384,25 +384,136 @@ await bot.Friendship.add(contact!, "朋友，你好");
 
 ## Room
 ### 获取群聊列表
+```ts
+const allRooms = await bot.Room.findAll();
+```
 ### 创建群聊
-### 获取群聊成员
-### 添加群聊成员
-### 剔除群聊成员
-### 获取群聊头像
-### 获取群聊二维码（bot需保持在线至少24小时后才能获取）
-### 获取群聊名称
-### 设置群聊名称
-### 获取群公告
-### 设置群公告
-### 退出群聊
-### 通过群邀请（加入他人的群聊）
-### 有人加入群聊通知
-### 有人退出群聊通知（只有自己的群才可以）
-### 群聊名称发生变化通知
+```ts
+// 至少两个其他好友
+const memberIdList = ["wxid_xxx", "wxid_yyy"];
 
+const contactList = [];
+for (const userId of memberIdList) {
+  const contact = await bot.Contact.find({ id: userId });
+  contactList.push(contact!);
+}
+
+const roomName = "PadLocal";
+const newRoom = await bot.Room.create(contactList, roomName);
+
+await newRoom.ready();
+await newRoom.say("Hello World!");
+```
+### 获取群聊成员
+```ts
+const memberList = await room.memberAll();
+```
+### 添加群聊成员
+```ts
+const room = (await bot.Room.find({ id: "xxx@chatroom" }))!;
+const contact = await bot.Contact.find({ id: "wxid_" });
+await room!.add(contact!);
+
+// 稍微等待一下
+await new Promise((resolve) => setTimeout(resolve, 1000));
+
+// newMemberList 就包含新添加的成员了
+const newMemberList = await room.memberAll();
+```
+### 剔除群聊成员
+```ts
+const room = (await bot.Room.find({ id: "xxx@chatroom" }))!;
+const contact = await bot.Contact.find({ id: "wxid_" });
+await room.del(contact!);
+
+// 稍微等待一下
+await new Promise((resolve) => setTimeout(resolve, 1000));
+
+// newMemberList 就不包含被删除的联系人
+const newMemberList = await room.memberAll();
+```
+### 获取群聊头像
+```ts
+const avatarFileBox = await room!.avatar();
+```
+### 获取群聊二维码（bot需保持在线至少24小时后才能获取）
+```ts
+const qrString = await room.qrCode();
+// 用二维码生成工具，将 qrString 生成为二维码即可
+```
+### 获取/设置群聊名称
+```ts
+// 获取
+const oldTopic = await room.topic();
+
+// 设置
+await room.topic("新的群聊名称");
+```
+### 获取/设置群公告
+```ts
+// 获取
+const announcement = await room.announce();
+
+// 设置
+await room.announce("新的群公告");
+```
+### 退出群聊
+```ts
+await room.quit();
+```
+### 通过群邀请（加入他人的群聊）
+```ts
+bot.on("room-invite", async (roomInvite: RoomInvitation) => {
+  await roomInvite.accept();
+});
+```
+### 有人加入群聊通知
+```ts
+bot.on("room-join", async (room: Room, inviteeList: Contact[], inviter: Contact, date) => {
+  log.info(
+    `on room join: ${room.toString()}, inviteeList: ${inviteeList.map((i) => i.id)}, inviter: ${
+      inviter.id
+    }, ${date}`
+  );
+});
+```
+### 有人退出群聊通知（只有自己是群主或管理员的群才能收到）
+```ts
+bot.on("room-leave", async (room: Room, leaverList: Contact[], remover?: Contact, date?: Date) => {
+  log.info(
+    `on room leave: ${room.toString()}, leaverList: ${leaverList.map((l) => l.id)}, remover: ${
+      remover?.id
+    } ${date}`
+  );
+});
+```
+### 群聊名称发生变化通知
+```ts
+bot.on("room-topic", async (room: Room, newTopic: string, oldTopic: string, changer: Contact, date?: Date) => {
+  log.info(`on room topic: ${room.toString()}, ${newTopic}, ${oldTopic}, ${changer.toString()}, ${date}`);
+});
+```
 ## Tag
 ### 为用户添加标签
+```ts
+const tag = await bot.Tag.get("标签名称");
+const contact = await bot.Contact.find({ id: "wxid_xxx" });
+await tag.add(contact!);
+```
 ### 删除用户标签
+```ts
+const tag = await bot.Tag.get("标签名称");
+const contact = await bot.Contact.find({ id: "wxid_xxx" });
+await tag.remove(contact!);
+```
 ### 删除标签
+```ts
+const tag = await bot.Tag.get("标签名称");
+await bot.Tag.delete(tag);
+```
 ### 获取用户标签
+```ts
+const contact = await bot.Contact.find({ id: "wxid_xxx" });
+const tags = await contact!.tags();
+```
 
