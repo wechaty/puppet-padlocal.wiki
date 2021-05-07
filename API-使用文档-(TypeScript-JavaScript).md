@@ -439,7 +439,8 @@ const newMemberList = await room.memberAll();
 ```ts
 const avatarFileBox = await room!.avatar();
 ```
-### 获取群聊二维码（bot需保持在线至少24小时后才能获取）
+### 获取群聊二维码
+二维码需要 bot 保持在线至少24小时后才能获取，否则会出现“生成的群二维码已经失效”的错误
 ```ts
 const qrString = await room.qrCode();
 // 用二维码生成工具，将 qrString 生成为二维码即可
