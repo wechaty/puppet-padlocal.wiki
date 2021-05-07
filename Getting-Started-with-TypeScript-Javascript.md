@@ -1,61 +1,62 @@
 There are some ways to get started with PadLocal.
+ * [Quick Start with Demo](#quick-start-with-demo)
+ * [Getting Started from Scratch: step-by-step instructions](#getting-started-from-scratch-step-by-step-instructions)
 
-## 1. Have a quick run
-Clone this repo -> [Apply token](http://pad-local.com) -> Put the token into [config file](https://github.com/padlocal/wechaty-puppet-padlocal/blob/master/config/default.json) -> Run command at the root directory of repo:
+# Quick Start with Demo
+### 0. Apply Token
+You need PadLocal token to run PadLocal. [How to Apply Token](https://github.com/padlocal/wechaty-puppet-padlocal/wiki/How-to-Apply-Token)
 
+### 1. Prepare Node Environment
+[Install Node](https://nodejs.org/), 12/14 LTS version is recommended.
+```
+$ node --version // >= v12.0.0
+``` 
+### 2. Clone the [wechaty-puppet-padlocal-demo](https://github.com/padlocal/wechaty-puppet-padlocal-demo) project.
+
+```
+$ git clone git@github.com:padlocal/wechaty-puppet-padlocal-demo.git
+```
+Then install Node dependencies.
+```
+$ cd wechaty-puppet-padlocal-demo
+$ npm install
+``` 
+
+### 3. Set you PadLocal Token in [`main.ts`](https://github.com/padlocal/wechaty-puppet-padlocal-demo/blob/master/main.ts)
+```ts
+const puppet = new PuppetPadlocal({
+    token: "YOUR_PADLOCAL_TOKEN"
+})
+```
+Then run it:
 ```
 $ npm run demo
 ```
-Then the demo bot is started successfully:
-```
-11:18:14 INFO 
-      ============================================================
-       Welcome to Wechaty PadLocal puppet!
+![carbon](https://user-images.githubusercontent.com/64943823/117439626-a6cde080-af65-11eb-85a5-815aa422b5c5.png)
 
-       - wechaty-puppet-padlocal version: 0.2.38
-       - padlocal-ts-client version: 0.2.27
-      ============================================================
-     
-11:18:14 INFO TestBot started.
-11:18:14 INFO [PuppetPadlocal] start login with type: OneClickLogin
-11:18:14 INFO TestBot onScan: Waiting(2)
-11:18:15 INFO TestBot onScan: Scanned(3)
-11:18:30 INFO TestBot onScan: Confirmed(4)
-11:18:30 INFO TestBot Contact<xxx> login
-```
-
-## 2. Play with Wechaty
-PadLocal is a complete Wechaty puppet implementation, **zero code change** is needed to upgrade from old puppet. 
-All you need to do is to set PadLocal as the puppet:
-
-```
-const bot = new Wechaty({
-    name: "PadLocalBot",
-    new PuppetPadlocal({ token: padLocalToken })
-})
-```
-> You can use all the [Wechaty apis](https://github.com/wechaty/wechaty#guitar-api) as always. 
-
-## 3. wechaty-puppet-padlocal-demo
-Also, we provided a simple [demo project](https://github.com/padlocal/wechaty-puppet-padlocal-demo). You can use it as template to quick start your project.
-
-## 4. Step-by-step instructions
+# Getting Started from Scratch: step-by-step instructions
 If you want to explore PadLocal step by step, following instructions may be helpful.
-#### a) Check your Node version first, the most recent version is recommended.
-#### b) Create and init your bot project
+### 0. Apply Token
+You need PadLocal token to run PadLocal. [How to Apply Token](https://github.com/padlocal/wechaty-puppet-padlocal/wiki/How-to-Apply-Token)
+### 1. Prepare Node environment
+[Install Node](https://nodejs.org/), 12/14 LTS version is recommended.
+```
+$ node --version // >= v12.0.0
+``` 
+### 2. Create and init your bot project
 ```
 mkdir my-padlocal-bot && cd my-padlocal-bot
 npm init -y
 npm install ts-node typescript -g --registry=https://r.npm.taobao.org
 tsc --init --target ES6
 ``` 
-#### c) Install Wechaty and Padlocal puppet
+### 3. Install Wechaty and Padlocal puppet
 ```
 npm install wechaty@latest --registry=https://r.npm.taobao.org
 npm install wechaty-puppet-padlocal@latest --registry=https://r.npm.taobao.org
 ```
 
-#### d) Write bot demo code
+### 4. Write bot demo code
 
 ```
 // bot.ts
