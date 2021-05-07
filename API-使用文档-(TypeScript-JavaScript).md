@@ -48,7 +48,6 @@
   * [删除标签](#删除标签)
   * [获取用户标签](#获取用户标签)
 
-
 ## BOT
 ### 创建BOT
 ```ts
@@ -572,3 +571,5 @@ await bot.Tag.delete(tag);
 const contact = await bot.Contact.find({ id: "wxid_xxx" });
 const tags = await contact!.tags();
 ```
+
+本文档主要针对 PadLocal 给出使用示例，更丰富的文档请查阅：[Wechaty 官方文档](https://wechaty.js.org/docs/api/)
