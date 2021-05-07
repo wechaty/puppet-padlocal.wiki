@@ -1,7 +1,7 @@
 There are some ways to get started with PadLocal.
 
 ## 1. Have a quick run
-Clone this repo -> [Apply token](https://github.com/padlocal/wechaty-puppet-padlocal/wiki/TOKEN-%E7%94%B3%E8%AF%B7%E6%96%B9%E6%B3%95) -> Put the token into [config file](https://github.com/padlocal/wechaty-puppet-padlocal/blob/master/config/default.json) -> Run command at the root directory of repo:
+Clone this repo -> [Apply token](http://pad-local.com) -> Put the token into [config file](https://github.com/padlocal/wechaty-puppet-padlocal/blob/master/config/default.json) -> Run command at the root directory of repo:
 
 ```
 $ npm run demo
