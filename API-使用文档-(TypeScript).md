@@ -1,0 +1,242 @@
+## BOT
+### 创建 BOT
+```ts
+import { PuppetPadlocal } from "wechaty-puppet-padlocal";
+
+export function createBot(): Wechaty {
+  const token: string = "YOUR_PADLOCAL_TOKEN";
+  const puppet = new PuppetPadlocal({
+    token,
+  });
+
+  return new Wechaty({
+    name: "BotName",
+    puppet,
+  });
+}
+```
+### 启动并登录BOT
+```ts
+import QRCode from "qrcode-terminal";
+
+export async function prepareBot(): Promise<Wechaty> {
+  const bot = createBot();
+
+  // 在这里监听感兴趣的 bot 事件回调。
+  bot.on("scan", (qrcode: string, status: ScanStatus) => {
+    if (status === ScanStatus.Waiting && qrcode) {
+      log.info(
+        "TestBot",
+        `onScan: ${ScanStatus[status]}(${status})\n\n ▼▼▼ Please scan following qr code to login ▼▼▼\n`
+      );
+
+      QRCode.generate(qrcode, { small: true });
+    } else {
+      log.info("TestBot", `onScan: ${ScanStatus[status]}(${status})`);
+    }
+  })
+  .on("login", (user: Contact) => {
+    // login 事件并不代表登录完全完成，只是通知目前登录的账号是什么，后续仍有初始化任务需要完成。
+    log.info("TestBot", "%s login", user);
+  })
+  .on("logout", (user: Contact, reason: string) => {
+    log.info("TestBot", "%s logout, reason:%s", user, reason);
+  });
+
+  await bot.start();
+  await bot.ready();
+
+  // ！！！只有当 bot ready 才能保证 bot 已经完全登录且初始化成功，这之后才能调用 bot 各种API
+
+  return bot;
+}
+```
+* 完全事件列表参考：[`WechatyEventName`](https://wechaty.js.org/docs/api/wechaty#wechatyeventname)。以及每个事件对应的回调数据类型：[`WechatyEventFunction`](https://wechaty.js.org/docs/api/wechaty/#wechatyeventfunction)
+### 主动登出BOT
+```ts
+await bot.logout();
+```
+
+## Message
+```ts
+/**
+ * toUserId: wxid_xxx | xxx@chatroom
+ * payload: string | number | Message | Contact | FileBox | MiniProgram | UrlLink
+ */)
+const sendMessage = async (toUserId: string, payload: any): Promise<Message> => {
+  const toContact = await bot.Contact.load(toUserId);
+  const message = (await toContact.say(payload)) as Message;
+  return message;
+};
+```
+### 发送文字
+```ts
+const message = await sendMessage("TO", "Hello World");
+```
+### 发送文字，群聊 @ 某人
+```ts
+const toRoom = await bot.Room.load("xxx@chatroom");
+
+const atUserIdList = ["wxid_xxx", "wxid_yyy"];
+const atUserList: Contact[] = [];
+for (const userId of atUserIdList) {
+  const contact = await bot.Contact.load(userId);
+  atUserList.push(contact!);
+}
+
+const message = (await toRoom.say(payload, ...atUserList)) as Message;
+```
+### 发送联系人卡片
+```ts
+await await sendMessage("TO", "Hello World");
+```
+### 发送图片
+```ts
+// 图片大小建议不要超过 2 M
+const imageFilePath = "/Users/.../image.jpeg";
+const fileBox = FileBox.fromFile(imageFilePath);
+
+// const fileBox = FileBox.fromUrl("https://.../image.jpeg");
+
+const message = await sendMessage("TO", fileBox);
+
+```
+### 发送语音
+```ts
+// 语音文件为 silk 格式。silk 是 skype 开源的一款语音编解码器，被微信的语音文件所采用。
+
+const voiceFilePath = "/Users/.../voice.slk"
+const voiceLength = 6000; // 需要提供语音长度，单位为毫秒
+
+const fileBox = FileBox.fromFile(voiceFilePath);
+fileBox.mimeType = "audio/silk";
+fileBox.metadata = {
+  voiceLength,
+};
+
+const message = await sendMessage("TO", fileBox);
+```
+* silk 转码工具：[`silk-v3-decoder`](https://github.com/kn007/silk-v3-decoder)
+### 发送视频
+```ts
+const videoFilePath = "/Users/.../video.mp4";
+const fileBox = FileBox.fromFile(videoFilePath);
+
+// const fileBox = FileBox.fromUrl("https://.../video.mp4");
+
+const message = await sendMessage("TO", fileBox);
+```
+### 发送文件
+```ts
+const fileFilePath = "/Users/.../文件.pdf";
+const fileBox = FileBox.fromFile(fileFilePath);
+
+// const fileBox = FileBox.fromUrl("https://.../文件.pdf");
+
+const message = await sendMessage("TO", fileBox);
+```
+### 发送链接
+```ts
+const urlLink = new UrlLink({
+  title: "Hello World! 你好世界！",
+  description: "This is description。描述可中文",
+  thumbnailUrl: "https://.../thumb.jpg",
+  url: "https://...",
+});
+const message = await sendMessage("TO", urlLink);
+```
+### 发送小程序卡片
+```ts
+// 封面图片为 cdn 图片
+const miniProgramPayload: MiniProgramPayload = {
+  appid: "wx363a...",
+  description: "贝壳找房 - 真房源",
+  title: "美国白宫，10室8厅9卫，99999刀/月",
+  iconUrl: "http://mmbiz.qpic.cn/mmbiz_png/.../640?wx_fmt=png&wxfrom=200",
+  pagePath: "pages/home/home.html...",
+  shareId: "0_wx363afd5a1384b770_..._1615104758_0",
+  thumbKey: "84db921169862291...",
+  thumbUrl: "3051020100044a304802010002046296f57502033d14...",
+  username: "gh_8a51...@app"
+}
+
+// 封面图片为自定义外部图片（注意控制图片大小）
+const miniProgramPayload: MiniProgramPayload = {
+  appid: "wx363a...",
+  description: "贝壳找房 - 真房源",
+  title: "美国白宫，10室8厅9卫，99999刀/月",
+  iconUrl: "http://mmbiz.qpic.cn/mmbiz_png/.../640?wx_fmt=png&wxfrom=200",
+  pagePath: "pages/home/home.html...",
+  shareId: "0_wx363afd5a1384b770_..._1615104758_0",
+  thumbKey: undefined,
+  thumbUrl: "https://.../thumb.jpeg", // 推荐在 200K 以内，比例 5：4，宽度不大于 1080px
+  username: "gh_8a51...@app",
+};
+
+const miniProgram = new MiniProgram(miniProgramPayload);
+
+const message = await sendMessage("TO", miniProgram);
+```
+### 发送表情（动图）
+```ts
+const emoticonBox = FileBox.fromUrl("http://emoji.qpic.cn/wx_emoji/.../", `message-emotion.jpg`);
+
+emoticonBox.mimeType = "emoticon";
+emoticonBox.metadata = {
+  md5: "45229f68c17167f57ba9393004fcef98",
+  len: 12345,
+  type: 2,
+  gameext: "",
+};
+
+const message = await sendMessage("TO", emoticonBox);
+```
+### 撤回消息
+```ts
+await message.recall()
+```
+### 接收文字
+### 接收图片
+### 接收语音
+### 接收视频
+### 接收表情
+### 接收连接
+### 接收小程序卡片
+
+## Contact
+### 设置 Bot 自己的昵称
+### 获取 Bot 自己的二维码
+### 设置 Bot 自己的签名
+### 为其他人设置昵称
+### 获取自己/其他人的头像
+### 获取所有联系人列表
+### 删除联系人
+### 通过好友申请
+### 添加联系人
+### 通过手机号搜索联系人
+### 通过微信号搜索联系人
+
+## Room
+### 获取群聊列表
+### 创建群聊
+### 获取群聊成员
+### 添加群聊成员
+### 剔除群聊成员
+### 获取群聊头像
+### 获取群聊二维码（bot需保持在线至少24小时后才能获取）
+### 获取群聊名称
+### 设置群聊名称
+### 获取群公告
+### 设置群公告
+### 退出群聊
+### 通过群邀请（加入他人的群聊）
+### 有人加入群聊通知
+### 有人退出群聊通知（只有自己的群才可以）
+### 群聊名称发生变化通知
+
+## Tag
+### 为用户添加标签
+### 删除用户标签
+### 删除标签
+### 获取用户标签
+
