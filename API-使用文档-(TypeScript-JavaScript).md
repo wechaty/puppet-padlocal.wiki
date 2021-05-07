@@ -1,7 +1,7 @@
 - [BOT](#bot)
-  * [创建 BOT](#---bot)
-  * [启动并登录BOT](#-----bot)
-  * [主动登出BOT](#----bot)
+  * [创建BOT](#创建BOT)
+  * [启动并登录BOT](#启动并登录BOT)
+  * [主动登出BOT](#主动登出BOT)
 - [Message](#message)
   * [发送文字](#----)
   * [发送文字，群聊 @ 某人](#------------)
@@ -50,7 +50,7 @@
 
 
 ## BOT
-### 创建 BOT
+### 创建BOT
 ```ts
 import { PuppetPadlocal } from "wechaty-puppet-padlocal";
 
