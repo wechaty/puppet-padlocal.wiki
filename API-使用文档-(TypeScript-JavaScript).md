@@ -179,6 +179,7 @@ const miniProgram = new MiniProgram(miniProgramPayload);
 const message = await sendMessage("TO", miniProgram);
 ```
 ### 发送表情（动图）
+这些参数就是收到的表情消息中的数据。
 ```ts
 const emoticonBox = FileBox.fromUrl("http://emoji.qpic.cn/wx_emoji/.../", `message-emotion.jpg`);
 
