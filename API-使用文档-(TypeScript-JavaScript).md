@@ -298,6 +298,7 @@ bot.on("message", async (message: Message) => {
   });
 
 ```
+* silk 转码工具：[`silk-v3-decoder`](https://github.com/kn007/silk-v3-decoder)
 
 ## Contact
 ### 获取/设置 Bot 自己的昵称
