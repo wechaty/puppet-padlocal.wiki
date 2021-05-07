@@ -4,7 +4,7 @@ There are some ways to get started with PadLocal.
 
 # Quick Start with Demo
 ### 0. Apply Token
-You need PadLocal token to run PadLocal. [How to Apply Token](https://github.com/padlocal/wechaty-puppet-padlocal/wiki/How-to-Apply-Token)
+You need PadLocal token to run this demo. [How to Apply Token](https://github.com/padlocal/wechaty-puppet-padlocal/wiki/How-to-Apply-Token)
 
 ### 1. Prepare Node Environment
 [Install Node](https://nodejs.org/), 12/14 LTS version is recommended.
