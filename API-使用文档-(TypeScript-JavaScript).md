@@ -16,12 +16,13 @@
   * [撤回消息](#撤回消息)
   * [接收消息](#接收消息)
 - [Contact](#contact)
+  * [获取所有联系人列表](#获取所有联系人列表)
+  * [判断联系人是否为好友](#判断联系人是否为好友)
   * [获取/设置BOT自己的昵称](#获取设置BOT自己的昵称)
   * [获取BOT自己的二维码](#获取BOT自己的二维码)
   * [设置BOT自己的签名](#设置BOT自己的签名)
   * [获取/设置他人昵称](#获取设置他人昵称)
   * [获取自己/其他人的头像](#获取自己其他人的头像)
-  * [获取所有联系人列表](#获取所有联系人列表)
   * [删除联系人](#删除联系人)
   * [通过好友申请](#通过好友申请)
   * [添加联系人](#添加联系人)
@@ -351,6 +352,18 @@ bot.on("message", async (message: Message) => {
 * silk 转码工具：[`silk-v3-decoder`](https://github.com/kn007/silk-v3-decoder)
 
 ## Contact
+### 获取所有联系人列表
+```ts
+// 所有联系人列表中，包含了聊天室中哪些不认识联系人
+const allContactList = await bot.Contact.findAll();
+
+// 获取你添加过的好友。和微信一样，不知道对方是否删除了你
+const friendList = allContactList.filter(contact => contact.friend());
+```
+### 判断联系人是否为好友
+```ts
+const isFriend: boolean = contact.friend();
+```
 ### 获取/设置BOT自己的昵称
 ```ts
 const self = bot.userSelf();
@@ -392,14 +405,6 @@ const selfAvatarFileBox: FileBox = await selfContact.avatar();
 // 他人
 const contact = (await bot.Contact.find({ id:"wxid_xxx" }))!;
 const otherAvatarFileBox: FileBox = await contact.avatar();
-```
-### 获取所有联系人列表
-```ts
-// 所有联系人列表中，包含了聊天室中哪些不认识联系人
-const allContactList = await bot.Contact.findAll();
-
-// 获取你添加过的好友。和微信一样，不知道对方是否删除了你
-const friendList = allContactList.filter(contact => contact.friend());
 ```
 ### 删除联系人
 ```ts
