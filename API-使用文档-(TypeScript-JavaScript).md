@@ -157,7 +157,8 @@ const message = await sendMessage("TO", fileBox);
 ```ts
 // 语音文件为 silk 格式。silk 是 skype 开源的一款语音编解码器，被微信的语音文件所采用。
 
-const voiceFilePath = "/Users/.../voice.slk"
+// 注意：文件后缀必须是 `sil`！
+const voiceFilePath = "/Users/.../voice.sil"
 const voiceLength = 6000; // 需要提供语音长度，单位为毫秒
 
 const fileBox = FileBox.fromFile(voiceFilePath);
